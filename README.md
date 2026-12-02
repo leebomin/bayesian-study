@@ -11,7 +11,7 @@
 | 1주차 | 베이지안 추론 입문 | 빈도론 vs 베이지안, 가능도·사전분포·사후분포, 신용구간 | [notes](./week01_intro/notes.md) | [notebook](./week01_intro/week01_intro.ipynb) |
 | 2주차 | 교환가능성과 우도원리 | 교환가능성, de Finetti 정리, 가능도 함수, 우도·충분성·조건부 원리, 신뢰구간 vs 신용구간, HPD 구간 | [notes](./week02_exchangeability_likelihood/notes.md) | [notebook](./week02_exchangeability_likelihood/week02_exchangeability_likelihood.ipynb) |
 | 3주차 | 이항분포의 베이지안 추론 | 켤레 사전분포, 몬테카를로(사후평균·분산 근사), 사후평균의 가중평균 해석, 베타-이항 예측분포, 예측분산 분해, 점근(Wald) 신뢰구간과의 비교, 두 비율 비교 | [notes](./week03_binomial_model/notes.md) | [notebook](./week03_binomial_model/week03_binomial_model.ipynb) |
-| 4주차 | 진행 예정 | | | |
+| 4주차 | 포아송 분포의 베이지안 추론 | 감마 켤레 사전분포, 초모수 해석(사전 구간 수·사건 수), 음이항 예측분포, 전분산 공식, 과산포 | [notes](./week04_poisson_model/notes.md) | [notebook](./week04_poisson_model/week04_poisson_model.ipynb) |
 | 5주차 | 진행 예정 | | | |
 | 6주차 | 진행 예정 | | | |
 | 7주차 | 진행 예정 | | | |
@@ -31,6 +31,8 @@
 - **베이지안 예측분산이 항상 더 크지는 않다**: $Var(Z\mid x)=m\,E\{\theta(1-\theta)\}+m^2Var(\theta)$로 쪼개보면 θ의 불확실성은 분명히 더해지지만, 사전분포 $Beta(200,800)$처럼 사후평균을 0.5에서 멀리 끌어당기면 전체 분산이 1.65로 빈도론의 2.34보다 작아짐 (3주차)
 - **Wald 구간은 작은 표본에서 이름값을 못 한다**: $n=10$에서 실제 적중률이 θ=0.05일 때 0.40, θ=0.1일 때 0.65. 같은 조건의 95% HPD는 0.99 수준이고, $x=0$이면 Wald 구간은 [0, 0] 한 점으로 붕괴 (3주차)
 - **사후분포의 분모의 정체**: $Beta(1,1)$ 사전분포에서 성공 횟수의 주변확률은 모든 $y$에서 $1/(n+1)$로 균등 (3주차)
+- **포아송 예측분포는 항상 과산포**: 예측분산/예측평균 $=1+1/(b+n)$이라 사전분포와 상관없이 1보다 큼. 그래도 $\bar x$를 대입한 포아송보다 분산이 크다는 보장은 없어서, $Gamma(1,10)$ 사전분포에선 2.27 < 3.25로 뒤집힘 (4주차)
+- **scipy 감마 모수화 함정**: `stats.gamma(a, b)`는 b를 rate가 아닌 위치(loc)로 받아서 에러 없이 틀린 분포가 됨. `scale=1/b`로 넣어야 함 (4주차)
 
 ## 참고 자료
 
